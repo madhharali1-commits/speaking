@@ -1,0 +1,6 @@
+{
+  "name": "BTVI Speaking Rubric Desk",
+  "description": "Offline-capable speaking assessment and rubric grading desk for Lecturer M. Mazhar at Bright Technical and Vocational Institute (BTVI).",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1887 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTVI Speaking Rubric Desk</title>
+<style>
+  :root {
+    --navy: #102a43;
+    --navy-hover: #1a3b5c;
+    --azure: #0284c7;
+    --emerald: #047857;
+    --amber: #b45309;
+    --red: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --muted: #64748b;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font-family: inherit; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--azure);
+    outline-offset: 2px;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .top-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .top-nav a {
+    color: #475569;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .top-nav a:hover { color: var(--text); }
+
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--navy); color: #ffffff; }
+  .btn-primary:hover:not(:disabled) { background: var(--navy-hover); }
+  .btn-secondary { background: #f1f5f9; color: var(--text); }
+  .btn-secondary:hover:not(:disabled) { background: #e2e8f0; }
+  .btn-outline { background: #ffffff; color: #334155; border-color: var(--border); }
+  .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: var(--border-strong); }
+  .btn-accent { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+  .btn-accent:hover:not(:disabled) { background: #e0f2fe; }
+  .btn-danger { background: var(--red); color: #ffffff; }
+  .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+  .btn-danger-soft { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+  .btn-danger-soft:hover:not(:disabled) { background: #fee2e2; }
+  .btn-sm { padding: 6px 10px; font-size: 12px; }
+  .btn-lg { padding: 10px 18px; font-size: 14px; font-weight: 600; }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .card-pad { padding: 20px; }
+
+  /* Title & Dept Ribbon */
+  .intro-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  .intro-row h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .intro-sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .overall-stat {
+    font-size: 12px;
+    color: #475569;
+    font-family: var(--mono);
+  }
+  .dept-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-top: 14px;
+  }
+  .dept-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: #334155;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .dept-tab:hover { background: #f8fafc; border-color: var(--border-strong); }
+  .dept-tab.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .dept-tab .cnt {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .dept-tab.active .cnt { color: #bae6fd; }
+
+  /* Two-Zone Desk */
+  .desk-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+  .desk-left {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .student-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .student-bar-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .field-label { font-size: 12px; font-weight: 500; color: var(--muted); }
+  select, input[type="text"], input[type="number"], input[type="search"], textarea {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: var(--text);
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  select:focus, input:focus, textarea:focus {
+    background: #ffffff;
+    border-color: var(--azure);
+  }
+  .student-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #475569;
+  }
+  .sep { color: #cbd5e1; }
+  .graded-tag { color: var(--emerald); font-weight: 600; }
+  .dirty-tag { color: var(--amber); font-weight: 600; }
+
+  /* Criterion rows */
+  .criteria-list { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .crit-row {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .crit-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .crit-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .crit-wt { font-size: 12px; font-family: var(--mono); color: var(--muted); margin-left: 8px; }
+  .crit-guide { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+  .crit-input-wrap { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .crit-num {
+    width: 72px;
+    padding: 5px 8px;
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
+    background: #ffffff;
+  }
+  .crit-max { font-family: var(--mono); font-size: 12px; color: var(--muted); width: 38px; }
+  .crit-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .quick-btns { display: flex; flex-wrap: wrap; gap: 4px; }
+  .q-btn {
+    min-width: 34px;
+    height: 30px;
+    padding: 0 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: #334155;
+    cursor: pointer;
+  }
+  .q-btn:hover { border-color: #38bdf8; background: #f0f9ff; }
+  .q-btn.selected {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .crit-share { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  /* Total bar */
+  .total-bar {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .total-nums { display: flex; align-items: baseline; gap: 18px; }
+  .total-label { font-size: 11px; color: var(--muted); }
+  .total-pct { font-family: var(--mono); font-size: 30px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+  .total-15-wrap { padding-left: 16px; border-left: 1px solid var(--border); }
+  .total-15 { font-family: var(--mono); font-size: 20px; font-weight: 600; color: #334155; }
+  .save-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Audio Panel */
+  .audio-panel { display: flex; flex-direction: column; gap: 16px; height: 100%; }
+  .audio-panel h3 { margin: 0; font-size: 16px; font-weight: 600; }
+  .audio-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .rec-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .rec-timer { font-family: var(--mono); font-size: 13px; color: #334155; display: inline-flex; align-items: center; gap: 6px; }
+  .rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); display: inline-block; }
+  .level-track { width: 100%; height: 8px; background: #f1f5f9; border-radius: 99px; overflow: hidden; }
+  .level-fill { height: 100%; width: 4%; background: var(--red); transition: width 0.08s linear; }
+  .audio-empty {
+    border: 1px dashed var(--border-strong);
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .audio-err {
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #991b1b;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  audio { width: 100%; height: 38px; }
+  .notes-wrap { display: flex; flex-direction: column; gap: 6px; flex: 1; padding-top: 12px; border-top: 1px solid #f1f5f9; }
+  .notes-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; }
+  .notes-chars { font-size: 12px; font-weight: 400; color: var(--muted); font-family: var(--mono); }
+  .notes-wrap textarea { flex: 1; min-height: 140px; resize: vertical; font-size: 13px; }
+
+  /* Collapsible Rubric Manager */
+  .rubric-toggle {
+    width: 100%;
+    padding: 14px 20px;
+    background: #ffffff;
+    border: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .rubric-toggle:hover { background: #f8fafc; }
+  .rubric-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .rubric-meta { font-size: 12px; color: var(--muted); margin-left: 8px; }
+  .rubric-body {
+    border-top: 1px solid var(--border);
+    padding: 18px 20px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .add-crit-form {
+    display: grid;
+    grid-template-columns: 2fr 0.7fr 0.7fr 1.2fr auto;
+    gap: 10px;
+    align-items: end;
+  }
+
+  /* Tables */
+  .table-toolbar {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .table-toolbar h2 { margin: 0; font-size: 16px; font-weight: 600; }
+  .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .search-input { width: 210px !important; padding: 6px 10px !important; font-size: 12px !important; }
+  .seg-group {
+    display: inline-flex;
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg-btn {
+    border: 0;
+    background: transparent;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .seg-btn.active { background: #ffffff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+  .table-scroll { overflow: auto; max-height: 520px; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  .sheet-table { min-width: 820px; }
+  .sheet-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    white-space: nowrap;
+  }
+  .sheet-table tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+  }
+  .sheet-table tbody tr { cursor: pointer; }
+  .sheet-table tbody tr:hover { background: #f8fafc; }
+  .sheet-table tbody tr.active-row { background: #f0f9ff; }
+  .sheet-footer {
+    padding: 12px 20px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #475569;
+  }
+  .rubric-table { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; min-width: 680px; }
+  .rubric-table th { background: #f8fafc; padding: 8px 10px; font-size: 12px; border-bottom: 1px solid var(--border); color: #475569; }
+  .rubric-table td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; }
+  .rubric-table input { padding: 6px 8px; font-size: 13px; background: #ffffff; }
+  .notes-cell { max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 12px; }
+
+  /* Export Bar */
+  .export-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 20px;
+  }
+  .export-bar h2 { margin: 0; font-size: 14px; font-weight: 600; }
+  .export-bar p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .export-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(15, 23, 42, 0.42);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 25px -5px rgba(15,23,42,0.12);
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-head h3 { margin: 0; font-size: 16px; font-weight: 600; }
+  .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 70;
+    background: var(--navy);
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 10px 15px -3px rgba(15,23,42,0.2);
+  }
+  .toast.error { background: var(--red); }
+  .toast.neutral { background: #1e293b; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    background: #ffffff;
+    padding: 14px 20px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hidden { display: none !important; }
+
+  @media (max-width: 1024px) {
+    .desk-grid { grid-template-columns: 1fr; }
+    .add-crit-form { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 680px) {
+    .top-nav { display: none; }
+    .add-crit-form { grid-template-columns: 1fr; }
+    .search-input { width: 100% !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#grading-desk" class="brand">BTVI Speaking Rubric Desk</a>
+    <nav class="top-nav">
+      <a href="#grading-desk">Grading Desk</a>
+      <a href="#rubric-section" id="navRubricLink">Rubric</a>
+      <a href="#sheet-section">Dept Sheet</a>
+      <a href="#exports-section">Exports</a>
+    </nav>
+    <button type="button" class="btn btn-primary btn-sm" id="headerExportBtn">Export Dept CSV</button>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="intro-row">
+      <div>
+        <h1>Speaking Assessment Workspace</h1>
+        <p class="intro-sub">Bright Technical and Vocational Institute &middot; Lecturer M. Mazhar &middot; Offline single-file localStorage edition</p>
+      </div>
+      <div class="overall-stat" id="overallStat"></div>
+    </div>
+    <div class="dept-tabs" id="deptTabs"></div>
+  </section>
+
+  <section id="grading-desk" class="desk-grid">
+    <div class="card card-pad desk-left">
+      <div class="student-bar">
+        <div class="student-bar-top">
+          <label class="field-label" for="studentSelect" id="activeStudentLabel">Active Student</label>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="prevStudentBtn">&lsaquo; Prev</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="nextStudentBtn">Next &rsaquo;</button>
+          </div>
+        </div>
+        <select id="studentSelect"></select>
+        <div class="student-meta" id="studentMeta"></div>
+      </div>
+
+      <div class="criteria-list" id="criteriaList"></div>
+
+      <div class="total-bar" id="totalBar">
+        <div class="total-nums">
+          <div>
+            <div class="total-label">Weighted Total</div>
+            <div class="total-pct" id="weightedPctDisplay">0.0%</div>
+          </div>
+          <div class="total-15-wrap">
+            <div class="total-label">Final Speaking</div>
+            <div class="total-15" id="outOf15Display">0.0 <span style="font-size:12px;font-weight:400;color:#64748b;">/ 15</span></div>
+          </div>
+        </div>
+        <div class="save-actions">
+          <button type="button" class="btn btn-secondary" id="saveScoreBtn">Save Score</button>
+          <button type="button" class="btn btn-primary btn-lg" id="saveNextBtn">Save Score &amp; Next Student &rsaquo;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-pad audio-panel">
+      <div>
+        <h3>Audio Recording</h3>
+        <p class="audio-sub">Direct laptop microphone capture via MediaRecorder. No live speech APIs or internet required.</p>
+      </div>
+
+      <div class="rec-controls">
+        <button type="button" class="btn btn-primary" id="recordBtn">Record Audio</button>
+        <button type="button" class="btn btn-danger hidden" id="stopBtn">Stop Recording</button>
+        <span class="rec-timer" id="recTimer">00:00</span>
+      </div>
+
+      <div class="hidden" id="levelMeterWrap">
+        <div class="level-track"><div class="level-fill" id="levelFill"></div></div>
+        <div style="font-size:11px;color:#64748b;margin-top:4px;">Live microphone level</div>
+      </div>
+
+      <div class="audio-err hidden" id="audioError"></div>
+
+      <div id="audioPlaybackWrap" class="hidden" style="display:flex;flex-direction:column;gap:10px;padding-top:10px;border-top:1px solid #f1f5f9;">
+        <audio id="audioPlayer" controls></audio>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="downloadAudioBtn">Download .webm</button>
+          <button type="button" class="btn btn-outline btn-sm" id="discardAudioBtn">Discard Clip</button>
+        </div>
+        <div style="font-size:11px;color:#64748b;">Audio clips stay in browser memory for this session only. Download .webm to archive permanently.</div>
+      </div>
+
+      <div id="audioEmptyBox" class="audio-empty">
+        No recording saved for this student in the current session. Click Record Audio when the student begins speaking.
+      </div>
+
+      <div class="notes-wrap">
+        <div class="notes-head">
+          <label for="notesInput">Notes / Transcript</label>
+          <span class="notes-chars" id="notesChars">0 chars</span>
+        </div>
+        <textarea id="notesInput" placeholder="Type lecturer observations, pronunciation errors, strong expressions, or paste a transcript..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section id="rubric-section" class="card">
+    <button type="button" class="rubric-toggle" id="rubricToggleBtn" aria-expanded="false">
+      <div>
+        <span class="rubric-title">Rubric Manager</span>
+        <span class="rubric-meta mono" id="rubricSummaryMeta"></span>
+      </div>
+      <span id="rubricToggleLabel" style="font-size:12px;font-weight:500;color:#475569;white-space:nowrap;">Edit criteria &darr;</span>
+    </button>
+    <div class="rubric-body hidden" id="rubricBody">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <span style="font-size:12px;color:#475569;">Changes save automatically to localStorage and recalculate all weighted scores. Weights normalize proportionally if their sum differs from 100%.</span>
+        <button type="button" class="btn btn-outline btn-sm" id="resetRubricBtn">Reset Default Rubric</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th>Criterion Name</th>
+              <th style="width:96px;">Max Score</th>
+              <th style="width:96px;">Weight (%)</th>
+              <th>Descriptor / Guide</th>
+              <th style="width:76px;text-align:center;">Delete</th>
+            </tr>
+          </thead>
+          <tbody id="rubricEditorBody"></tbody>
+        </table>
+      </div>
+      <form class="add-crit-form" id="addCritForm">
+        <div>
+          <label class="field-label" for="newCritName">New criterion name</label>
+          <input type="text" id="newCritName" placeholder="e.g. Confidence & Delivery">
+        </div>
+        <div>
+          <label class="field-label" for="newCritMax">Max score</label>
+          <input type="number" id="newCritMax" min="1" max="100" value="5" class="mono">
+        </div>
+        <div>
+          <label class="field-label" for="newCritWeight">Weight (%)</label>
+          <input type="number" id="newCritWeight" min="1" max="100" value="10" class="mono">
+        </div>
+        <div>
+          <label class="field-label" for="newCritGuide">Guide (optional)</label>
+          <input type="text" id="newCritGuide" placeholder="Short scoring cue">
+        </div>
+        <button type="submit" class="btn btn-primary">+ Add</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="sheet-section" class="card">
+    <div class="table-toolbar">
+      <div>
+        <h2 id="sheetHeading">Speaking Sheet</h2>
+        <div style="font-size:12px;color:#64748b;">Click any student row to load them into the grading desk above.</div>
+      </div>
+      <div class="toolbar-right">
+        <input type="search" id="sheetSearch" class="search-input" placeholder="Search name or ID...">
+        <div class="seg-group" id="sheetFilterGroup">
+          <button type="button" class="seg-btn active" data-filter="all">All</button>
+          <button type="button" class="seg-btn" data-filter="graded">Graded</button>
+          <button type="button" class="seg-btn" data-filter="pending">Pending</button>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="addStudentBtn">+ Add Student</button>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table class="sheet-table">
+        <thead id="sheetHead"></thead>
+        <tbody id="sheetBody"></tbody>
+      </table>
+    </div>
+    <div class="sheet-footer" id="sheetFooter"></div>
+  </section>
+
+  <section id="exports-section" class="card export-bar">
+    <div>
+      <h2>Data Export &amp; Backups</h2>
+      <p>Logs are stored separately per department in localStorage. CSV files include UTF-8 BOM and escaped quotes for Excel.</p>
+    </div>
+    <div class="export-btns">
+      <button type="button" class="btn btn-primary" id="exportCsvBtn">Export Dept CSV</button>
+      <button type="button" class="btn btn-secondary" id="backupJsonBtn">Backup All (JSON)</button>
+      <input type="file" id="restoreJsonInput" accept="application/json,.json" class="hidden">
+      <button type="button" class="btn btn-outline" id="restoreJsonBtn">Restore JSON</button>
+      <button type="button" class="btn btn-danger-soft" id="resetDeptBtn">Reset Dept Scores</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>BTVI Speaking Rubric Desk &middot; Bright Technical and Vocational Institute</span>
+    <span>Zero-cost offline single-file HTML &middot; No backend or paid APIs</span>
+  </div>
+</footer>
+
+<div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Dialog</h3>
+      <button type="button" class="btn btn-outline btn-sm" id="modalCloseBtn">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toastEl" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var INITIAL_DEPARTMENTS = [{"id": "pharmacy", "name": "Pharmacy", "students": [{"no": 1, "id": "202510111", "name": "Alan Kawa Hussien"}, {"no": 2, "id": "202510134", "name": "Alan Sardar Abdlqadr"}, {"no": 3, "id": "20251011", "name": "Arman Nadhim Mustafa"}, {"no": 4, "id": "20251018", "name": "Aros Bahzad Khalil"}, {"no": 5, "id": "202410141", "name": "Awat Abdulhadi Rashid"}, {"no": 6, "id": "20251017", "name": "Bahasht Pshtiwan Nariman"}, {"no": 7, "id": "20251013", "name": "Bano Bahaldin Mahmood"}, {"no": 8, "id": "202410135", "name": "Choman Kanan Kaka Hama"}, {"no": 9, "id": "202510123", "name": "Dalya Hemn Abdalla"}, {"no": 10, "id": "202510114", "name": "Dya Farman Jamal"}, {"no": 11, "id": "202510131", "name": "Hawkar Yousif Abdalla"}, {"no": 12, "id": "20251016", "name": "Hevar Jawhar Hussien"}, {"no": 13, "id": "202510119", "name": "Honya Salah Ibrahim"}, {"no": 14, "id": "202510128", "name": "Kashin Jhanbakhsh Mohammed"}, {"no": 15, "id": "202510125", "name": "Kavin Faraidun Hussien"}, {"no": 16, "id": "202510117", "name": "Kazhal Nadhim Hussien"}, {"no": 17, "id": "202510135", "name": "Maria Yassin Abubakr"}, {"no": 18, "id": "202510133", "name": "Marya Othman Mustafa"}, {"no": 19, "id": "202510126", "name": "Masty Jamal Rashid"}, {"no": 20, "id": "202510137", "name": "Miran Salah Ahmed"}, {"no": 21, "id": "20251019", "name": "Mohammed Karwan Ali"}, {"no": 22, "id": "202510113", "name": "Mohammed Salah Sabah"}, {"no": 23, "id": "202510132", "name": "Paiwand Mahmood Bakr"}, {"no": 24, "id": "202510112", "name": "Rafel Kaml Ali"}, {"no": 25, "id": "202510129", "name": "Rayan Subhan Nadr"}, {"no": 26, "id": "202510110", "name": "Sardasht Jalal Sahb"}, {"no": 27, "id": "20251014", "name": "Sarko Hassan Mourf"}, {"no": 28, "id": "202510122", "name": "Sarya Nawzad Kamal"}, {"no": 29, "id": "202510124", "name": "Savya Rahim Mahmood"}, {"no": 30, "id": "202510121", "name": "Shady Azad Taha"}, {"no": 31, "id": "202510115", "name": "Shakhawan Jalil Hama Sharif"}, {"no": 32, "id": "202510118", "name": "Soma Adnan Arif"}, {"no": 33, "id": "20251012", "name": "Soma Amin Mohammed"}, {"no": 34, "id": "202510120", "name": "Soma Farhad Hassan"}, {"no": 35, "id": "202510127", "name": "Sonya Fath Aziz"}, {"no": 36, "id": "202510116", "name": "Varin Kaml Mohammed"}, {"no": 37, "id": "20251015", "name": "Wanawsha Rzgar Mahmood"}]}, {"id": "forensic-interior", "name": "Forensic & Interior", "students": [{"no": 1, "id": "20251057", "name": "Anya Luqman Hama Amin"}, {"no": 2, "id": "202410822", "name": "Aram Mohammed Amin Majid"}, {"no": 3, "id": "202510812", "name": "Aryan Kamaran Mohammed"}, {"no": 4, "id": "202510824", "name": "Avin Sirwan Arkan"}, {"no": 5, "id": "202510821", "name": "Aya Abdlstar Sami"}, {"no": 6, "id": "202510810", "name": "Baban Mahmood Qadr"}, {"no": 7, "id": "20251088", "name": "Bala Ali Othman"}, {"no": 8, "id": "202510818", "name": "Dadwar Haydar Qadr"}, {"no": 9, "id": "202510829", "name": "Danyar Khalil Abdulwahid"}, {"no": 10, "id": "20251089", "name": "Gashbin Yousif Rahman"}, {"no": 11, "id": "202510826", "name": "Goran Hama Amin Ahmed"}, {"no": 12, "id": "20251081", "name": "Heshu Hussien Ahmed"}, {"no": 13, "id": "20251054", "name": "Kanary Azad Karim"}, {"no": 14, "id": "202510816", "name": "Kaziwa Ako Nasraldin"}, {"no": 15, "id": "20251086", "name": "Lanya Shakhawan Hadi"}, {"no": 16, "id": "20251053", "name": "Larin Dyar Bakr"}, {"no": 17, "id": "202510823", "name": "Mastan Mohammed Omer"}, {"no": 18, "id": "20251055", "name": "Mohammed Salah Sdiq"}, {"no": 19, "id": "202510815", "name": "Nvar Hassan Hussien"}, {"no": 20, "id": "20251084", "name": "Peshin Omed Omer"}, {"no": 21, "id": "202510828", "name": "Rawezh Mohammed Hassan"}, {"no": 22, "id": "20251058", "name": "Raz Dana Rasul"}, {"no": 23, "id": "20251082", "name": "Saiwan Qadr Mahmood"}, {"no": 24, "id": "20251083", "name": "Savin Sdiq Abdalla"}, {"no": 25, "id": "202510510", "name": "Shanga Ramadhan Khalid"}, {"no": 26, "id": "202510814", "name": "Shanyar Bakhtyar Latif"}, {"no": 27, "id": "20251056", "name": "Shatw Peshraw Rafiq"}, {"no": 28, "id": "202510827", "name": "Sivar Mahmood Namq"}, {"no": 29, "id": "202510813", "name": "Sonya Othman Ibrahim"}, {"no": 30, "id": "202510822", "name": "Tina Sirwan Tofiq"}, {"no": 31, "id": "20251085", "name": "Yad Abas Hassan"}, {"no": 32, "id": "20251059", "name": "Zahra Tarq Abdlhussien"}, {"no": 33, "id": "20251052", "name": "Zana Ali Ahmed"}, {"no": 34, "id": "20251087", "name": "Zanst Jalal Mohammed"}, {"no": 35, "id": "202510820", "name": "Zardasht Othman Hussien"}]}, {"id": "nursing", "name": "Nursing", "students": [{"no": 1, "id": "202510256", "name": "Ale Awat Mohammed"}, {"no": 2, "id": "202510286", "name": "Ali Omer Ali"}, {"no": 3, "id": "202510257", "name": "Ana Aram Anwar"}, {"no": 4, "id": "202510252", "name": "Arazw Khdr Hama"}, {"no": 5, "id": "20251022", "name": "Aryan Aram Qadr"}, {"no": 6, "id": "20251027", "name": "Asos Saifaldin Abdlrahman"}, {"no": 7, "id": "202510291", "name": "Awin Bestun Salar"}, {"no": 8, "id": "202510298", "name": "Awin Mohammed Rasul"}, {"no": 9, "id": "202510220", "name": "Bakhan Juma Nury"}, {"no": 10, "id": "20251024", "name": "Banw Jaza Ridha"}, {"no": 11, "id": "202510263", "name": "Banw Shamal Hassan"}, {"no": 12, "id": "202510289", "name": "Blnd Alan Mohammed"}, {"no": 13, "id": "202510227", "name": "Chenar Luqman Hakim"}, {"no": 14, "id": "202510210", "name": "Chya Rashid Mohammed"}, {"no": 15, "id": "202510262", "name": "Danya Dhan Faraj"}, {"no": 16, "id": "202510246", "name": "Darya Omer Hassen"}, {"no": 17, "id": "202510278", "name": "Dastan Karim Abdalrahman"}, {"no": 18, "id": "202510265", "name": "Derin Mahmood Ahmed"}, {"no": 19, "id": "202510297", "name": "Dina Jamal Ali"}, {"no": 20, "id": "202510234", "name": "Dya Dana Ali"}, {"no": 21, "id": "202510273", "name": "Gashbin Jalal Mustafa"}, {"no": 22, "id": "202510281", "name": "Gashbin Wahid Hussien"}, {"no": 23, "id": "202510221", "name": "Gulan Khasraw Ghafur"}, {"no": 24, "id": "202510284", "name": "Hanar Bakr Minw"}, {"no": 25, "id": "202510267", "name": "Hawnaz Kadrian Khalid"}, {"no": 26, "id": "202510219", "name": "Hazha Halo Ramadhan"}, {"no": 27, "id": "202410263", "name": "Hlnd Farman Khalid"}, {"no": 28, "id": "202510215", "name": "Raz Zana Anwar"}, {"no": 29, "id": "202510295", "name": "Rozha Slah Rasul"}, {"no": 30, "id": "202410260", "name": "Rozhyan Omar Mohammed"}, {"no": 31, "id": "20251021", "name": "Shayda Mahmood Ali"}, {"no": 32, "id": "202510276", "name": "Tre Abubakr Othman"}, {"no": 33, "id": "202510241", "name": "Yara Dana Ali"}, {"no": 34, "id": "202510255", "name": "Zhala Yassin Rahman"}, {"no": 35, "id": "202510218", "name": "Zhwan Aram Hassan"}]}, {"id": "mechanic-mlt", "name": "Mechanic & MLT", "students": [{"no": 1, "id": "202510711", "name": "Ahmad Shafiq Saed"}, {"no": 2, "id": "202510726", "name": "Aland Khalid Talib"}, {"no": 3, "id": "202510710", "name": "Aland Mohammed Mahmood"}, {"no": 4, "id": "202510714", "name": "Bwer Barzan Babakr"}, {"no": 5, "id": "20251103", "name": "Chopy Choman Ismael"}, {"no": 6, "id": "20251105", "name": "Chro Yaqub Rasul"}, {"no": 7, "id": "202510728", "name": "Danyar Mohammed Hama Amin"}, {"no": 8, "id": "20251074", "name": "Danyar Saman Hussien"}, {"no": 9, "id": "202510716", "name": "Dyar Dawd Hama Saed"}, {"no": 10, "id": "202510722", "name": "Dyar Mohammed Abdlrahman"}, {"no": 11, "id": "20251104", "name": "Dyari Sabah Rashid"}, {"no": 12, "id": "202510720", "name": "Goran Nasraldin Rouf"}, {"no": 13, "id": "202510713", "name": "Hawbir Gharib Mohammed"}, {"no": 14, "id": "20251102", "name": "Heshu Karim Rostam"}, {"no": 15, "id": "20251106", "name": "Hozan Hassan Rashid"}, {"no": 16, "id": "202510724", "name": "Kashma Twana Saed"}, {"no": 17, "id": "202411011", "name": "Kawther Adl Qadr"}, {"no": 18, "id": "20251073", "name": "Melyan Zana Jaffer"}, {"no": 19, "id": "202510723", "name": "Mohammed Masoud Abdlrahman"}, {"no": 20, "id": "20251077", "name": "Mustafa Abdlkhalq Qadr"}, {"no": 21, "id": "202510712", "name": "Mustafa Nawzad Abdalla"}, {"no": 22, "id": "20251101", "name": "Nergs Ibrahim Mohammed"}, {"no": 23, "id": "20251078", "name": "Nwenar Abdalla Mahmood"}, {"no": 24, "id": "20251072", "name": "Peshawa Jaza Ahmed"}, {"no": 25, "id": "20251075", "name": "Ramyar Nadr Ahmed"}, {"no": 26, "id": "202510717", "name": "Rans Wshyar Hamid"}, {"no": 27, "id": "202510727", "name": "Rawezh Jafar Ridha"}, {"no": 28, "id": "20251079", "name": "Rovar Bestun Tofiq"}, {"no": 29, "id": "202510725", "name": "Sahand Syamand Othman"}, {"no": 30, "id": "20251076", "name": "Shahram Shwan Othman"}, {"no": 31, "id": "202510721", "name": "Zanwer Salh Ali"}, {"no": 32, "id": "202510719", "name": "Zhir Saman Hussien"}]}, {"id": "legal-admin-graphic", "name": "Legal Admin & Graphic", "students": [{"no": 1, "id": "20251063", "name": "Andesh Hiwa Hama Gharib"}, {"no": 2, "id": "20251066", "name": "Ara Twana Nury"}, {"no": 3, "id": "20251069", "name": "Ayad Ghafur Mohammed Raza"}, {"no": 4, "id": "202511213", "name": "Bahar Masoud Hama Amin"}, {"no": 5, "id": "20251062", "name": "Bahman Aeub Abdlbari"}, {"no": 6, "id": "202511210", "name": "Balen Yousif Abdalla"}, {"no": 7, "id": "202511211", "name": "Barham Hassan Abdlqadr"}, {"no": 8, "id": "20251125", "name": "Bita Halmat Ali"}, {"no": 9, "id": "20251128", "name": "Dalya Hadi Mohammed"}, {"no": 10, "id": "20251061", "name": "Hawsar Hassan Aziz"}, {"no": 11, "id": "20251067", "name": "Lano Shamal Jamal"}, {"no": 12, "id": "20251064", "name": "Mohammed Dlshad Mohammed"}, {"no": 13, "id": "20251123", "name": "Paiwast Omer Othman"}, {"no": 14, "id": "20251068", "name": "Ravyar Mawlood Fakhraldin"}, {"no": 15, "id": "20251121", "name": "Rebar Hamajaza Mohammed Rashid"}, {"no": 16, "id": "20251129", "name": "Roza Bakhtyar Rasul"}, {"no": 17, "id": "202511212", "name": "Shaly Arsalan Salh"}, {"no": 18, "id": "202511215", "name": "Shene Ridha Hama Saed"}, {"no": 19, "id": "202511214", "name": "Shewaz Hamid Mustafa"}, {"no": 20, "id": "20251127", "name": "Soz Tahir Omer"}, {"no": 21, "id": "20251126", "name": "Zanyar Bakr Ali"}, {"no": 22, "id": "20251065", "name": "Zhyar Ibrahim Brzo"}]}];
+
+  var DEFAULT_RUBRIC = [
+    { id: "fluency", name: "Fluency & Coherence", maxScore: 5, weight: 25, guide: "Smooth pace, logical organization, minimal hesitation" },
+    { id: "pronunciation", name: "Pronunciation & Intonation", maxScore: 5, weight: 20, guide: "Clear articulation, natural word stress and rhythm" },
+    { id: "vocabulary", name: "Vocabulary & Word Choice", maxScore: 5, weight: 20, guide: "Accurate, varied range suited to the topic" },
+    { id: "grammar", name: "Grammar & Accuracy", maxScore: 5, weight: 20, guide: "Sentence control, tense consistency, few errors" },
+    { id: "interaction", name: "Task Response & Interaction", maxScore: 5, weight: 15, guide: "Directly answers prompt, confidence, eye contact" }
+  ];
+
+  var KEYS = {
+    departments: "btvi_srd_departments_v1",
+    rubric: "btvi_srd_rubric_v1",
+    activeDept: "btvi_srd_active_dept_v1",
+    sheetPrefix: "btvi_srd_sheet_"
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  function escapeHtml(val) {
+    return String(val === null || val === undefined ? "" : val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function slugify(input) {
+    return String(input || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "dept";
+  }
+
+  function sanitizeFilename(input) {
+    return String(input || "").trim().replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "item";
+  }
+
+  function todayISO() {
+    var d = new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function timestampCompact() {
+    var d = new Date();
+    return String(d.getFullYear()) +
+      String(d.getMonth() + 1).padStart(2, "0") +
+      String(d.getDate()).padStart(2, "0") + "_" +
+      String(d.getHours()).padStart(2, "0") +
+      String(d.getMinutes()).padStart(2, "0") +
+      String(d.getSeconds()).padStart(2, "0");
+  }
+
+  function formatDuration(sec) {
+    var s = Math.max(0, Math.floor(sec || 0));
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+
+  function formatShortDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    return d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function loadJson(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      return parsed !== null && parsed !== undefined ? parsed : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function saveJson(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {
+      // Storage full or unavailable
+    }
+  }
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  // State
+  var departments = loadJson(KEYS.departments, null);
+  if (!Array.isArray(departments) || departments.length === 0) {
+    departments = deepClone(INITIAL_DEPARTMENTS);
+  }
+  var rubric = loadJson(KEYS.rubric, null);
+  if (!Array.isArray(rubric) || rubric.length === 0) {
+    rubric = deepClone(DEFAULT_RUBRIC);
+  }
+
+  var sheets = {};
+  departments.forEach(function (d) {
+    var s = loadJson(KEYS.sheetPrefix + d.id, {});
+    sheets[d.id] = s && typeof s === "object" ? s : {};
+  });
+
+  var activeDeptId = localStorage.getItem(KEYS.activeDept) || departments[0].id;
+  if (!departments.some(function (d) { return d.id === activeDeptId; })) {
+    activeDeptId = departments[0].id;
+  }
+
+  var activeStudentId = "";
+  var draftScores = {};
+  var draftNotes = "";
+  var isDirty = false;
+  var sheetFilter = "all";
+  var sheetSearch = "";
+  var audioClips = {}; // key -> { blob, url, durationSec }
+  var toastTimer = null;
+
+  // Audio recording internals
+  var mediaRecorder = null;
+  var activeStream = null;
+  var recChunks = [];
+  var recStartMs = 0;
+  var recTimer = null;
+  var recTargetKey = "";
+  var audioCtx = null;
+  var levelRaf = null;
+
+  function showToast(msg, tone) {
+    var t = el("toastEl");
+    t.textContent = msg;
+    t.className = "toast" + (tone ? " " + tone : "");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.add("hidden"); }, 3200);
+  }
+
+  function getActiveDept() {
+    for (var i = 0; i < departments.length; i++) {
+      if (departments[i].id === activeDeptId) return departments[i];
+    }
+    return departments[0];
+  }
+
+  function getActiveSheet() {
+    var d = getActiveDept();
+    if (!sheets[d.id]) sheets[d.id] = {};
+    return sheets[d.id];
+  }
+
+  function getActiveStudent() {
+    var d = getActiveDept();
+    if (!d.students.length) return null;
+    for (var i = 0; i < d.students.length; i++) {
+      if (d.students[i].id === activeStudentId) return d.students[i];
+    }
+    activeStudentId = d.students[0].id;
+    return d.students[0];
+  }
+
+  function getTotalWeight() {
+    var sum = 0;
+    for (var i = 0; i < rubric.length; i++) {
+      sum += Number(rubric[i].weight) || 0;
+    }
+    return sum;
+  }
+
+  function computeWeightedPct(scores) {
+    var tw = getTotalWeight();
+    if (tw <= 0 || rubric.length === 0) return 0;
+    var wSum = 0;
+    for (var i = 0; i < rubric.length; i++) {
+      var c = rubric[i];
+      var max = Number(c.maxScore) || 0;
+      var wt = Number(c.weight) || 0;
+      if (max <= 0 || wt <= 0) continue;
+      var raw = Number(scores && scores[c.id]);
+      var val = isFinite(raw) ? Math.min(Math.max(raw, 0), max) : 0;
+      wSum += (val / max) * wt;
+    }
+    return Math.round((wSum / tw) * 1000) / 10;
+  }
+
+  function computeOutOf15(pct) {
+    return Math.round((pct / 100) * 15 * 10) / 10;
+  }
+
+  function countGraded(dept) {
+    var sh = sheets[dept.id] || {};
+    var cnt = 0;
+    for (var i = 0; i < dept.students.length; i++) {
+      if (sh[dept.students[i].id] && sh[dept.students[i].id].graded) cnt++;
+    }
+    return cnt;
+  }
+
+  function loadStudentIntoDraft() {
+    var stu = getActiveStudent();
+    var sh = getActiveSheet();
+    draftScores = {};
+    if (!stu) {
+      draftNotes = "";
+      isDirty = false;
+      return;
+    }
+    var rec = sh[stu.id];
+    for (var i = 0; i < rubric.length; i++) {
+      var c = rubric[i];
+      var savedVal = rec && rec.scores ? rec.scores[c.id] : undefined;
+      draftScores[c.id] = (savedVal !== undefined && isFinite(Number(savedVal)))
+        ? Math.min(Math.max(Number(savedVal), 0), c.maxScore)
+        : 0;
+    }
+    draftNotes = rec && typeof rec.notes === "string" ? rec.notes : "";
+    isDirty = false;
+  }
+
+  function csvEscape(value) {
+    var str = value === null || value === undefined ? "" : String(value);
+    if (/[",\r\n]/.test(str)) {
+      return "\"" + str.replace(/"/g, "\"\"") + "\"";
+    }
+    return str;
+  }
+
+  function triggerDownload(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function exportDeptCsv() {
+    var dept = getActiveDept();
+    var sh = getActiveSheet();
+    var headers = ["No.", "Student ID", "Student Name", "Status"];
+    rubric.forEach(function (c) {
+      headers.push(c.name + " (Max " + c.maxScore + ", Wt " + c.weight + "%)");
+    });
+    headers.push("Weighted %", "Speaking /15", "Notes / Transcript", "Saved At");
+    var lines = [headers.map(csvEscape).join(",")];
+    dept.students.forEach(function (s) {
+      var rec = sh[s.id];
+      var graded = Boolean(rec && rec.graded);
+      var pct = graded ? computeWeightedPct(rec.scores) : null;
+      var row = [s.no, s.id, s.name, graded ? "Graded" : "Pending"];
+      rubric.forEach(function (c) {
+        row.push(graded && rec.scores && rec.scores[c.id] !== undefined ? rec.scores[c.id] : "");
+      });
+      row.push(pct !== null ? pct.toFixed(1) : "");
+      row.push(pct !== null ? computeOutOf15(pct).toFixed(1) : "");
+      row.push(rec && rec.notes ? rec.notes : "");
+      row.push(rec && rec.savedAt ? rec.savedAt : "");
+      lines.push(row.map(csvEscape).join(","));
+    });
+    var csv = "\uFEFF" + lines.join("\n");
+    var filename = "BTVI_speaking_" + sanitizeFilename(dept.name) + "_" + todayISO() + ".csv";
+    triggerDownload(new Blob([csv], { type: "text/csv;charset=utf-8;" }), filename);
+    showToast("Exported " + filename);
+  }
+
+  function backupAllJson() {
+    var payload = {
+      app: "BTVI Speaking Rubric Desk",
+      exportedAt: new Date().toISOString(),
+      version: 1,
+      rubric: rubric,
+      departments: departments,
+      sheets: sheets
+    };
+    var filename = "BTVI_speaking_backup_all_" + todayISO() + ".json";
+    triggerDownload(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" }), filename);
+    showToast("Backed up all " + departments.length + " departments to JSON");
+  }
+
+  // Rendering
+  function renderDeptTabs() {
+    var totalEnr = 0;
+    var totalGr = 0;
+    var container = el("deptTabs");
+    container.innerHTML = "";
+    departments.forEach(function (d) {
+      var gr = countGraded(d);
+      totalEnr += d.students.length;
+      totalGr += gr;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dept-tab" + (d.id === activeDeptId ? " active" : "");
+      btn.innerHTML = "<span>" + escapeHtml(d.name) + "</span><span class=\"cnt\">" + gr + "/" + d.students.length + "</span>";
+      btn.addEventListener("click", function () {
+        stopRecordingIfActive();
+        activeDeptId = d.id;
+        localStorage.setItem(KEYS.activeDept, activeDeptId);
+        activeStudentId = d.students.length ? d.students[0].id : "";
+        loadStudentIntoDraft();
+        renderAll();
+      });
+      container.appendChild(btn);
+    });
+    var addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "btn btn-accent";
+    addBtn.textContent = "+ Add Dept";
+    addBtn.addEventListener("click", openAddDeptModal);
+    container.appendChild(addBtn);
+
+    el("overallStat").textContent = departments.length + " departments \u00b7 " + totalGr + "/" + totalEnr + " graded overall";
+  }
+
+  function renderStudentBar() {
+    var dept = getActiveDept();
+    var sh = getActiveSheet();
+    var stu = getActiveStudent();
+    var gr = countGraded(dept);
+    el("activeStudentLabel").textContent = "Active Student \u00b7 " + dept.name + " (" + gr + "/" + dept.students.length + " graded)";
+
+    var sel = el("studentSelect");
+    sel.innerHTML = "";
+    if (!dept.students.length) {
+      var opt = document.createElement("option");
+      opt.textContent = "No students yet \u2014 click + Add Student below";
+      sel.appendChild(opt);
+      sel.disabled = true;
+    } else {
+      sel.disabled = false;
+      dept.students.forEach(function (s) {
+        var isGr = Boolean(sh[s.id] && sh[s.id].graded);
+        var o = document.createElement("option");
+        o.value = s.id;
+        o.textContent = (isGr ? "\u2713 " : "   ") + s.no + ". " + s.name + " (" + s.id + ")";
+        if (stu && s.id === stu.id) o.selected = true;
+        sel.appendChild(o);
+      });
+    }
+
+    var idx = stu ? dept.students.findIndex(function (s) { return s.id === stu.id; }) : -1;
+    el("prevStudentBtn").disabled = idx <= 0;
+    el("nextStudentBtn").disabled = idx < 0 || idx >= dept.students.length - 1;
+    el("saveScoreBtn").disabled = !stu;
+    el("saveNextBtn").disabled = !stu;
+    el("recordBtn").disabled = !stu;
+
+    var meta = el("studentMeta");
+    if (!stu) {
+      meta.innerHTML = "<span>Add students to begin scoring.</span>";
+      return;
+    }
+    var rec = sh[stu.id];
+    var statusHtml = (rec && rec.graded)
+      ? "<span class=\"graded-tag\">\u2713 Graded" + (rec.savedAt ? " (" + escapeHtml(formatShortDate(rec.savedAt)) + ")" : "") + "</span>"
+      : "<span>Not graded yet</span>";
+    var dirtyHtml = isDirty ? "<span class=\"sep\">\u00b7</span><span class=\"dirty-tag\">Unsaved changes</span>" : "";
+    meta.innerHTML = "<span class=\"mono\">No. " + stu.no + "</span><span class=\"sep\">\u00b7</span><span class=\"mono\">ID " + escapeHtml(stu.id) + "</span><span class=\"sep\">\u00b7</span>" + statusHtml + dirtyHtml;
+  }
+
+  function updateTotalsOnly() {
+    var pct = computeWeightedPct(draftScores);
+    var out15 = computeOutOf15(pct);
+    el("weightedPctDisplay").textContent = pct.toFixed(1) + "%";
+    el("outOf15Display").innerHTML = out15.toFixed(1) + " <span style=\"font-size:12px;font-weight:400;color:#64748b;\">/ 15</span>";
+  }
+
+  function renderCriteria() {
+    var list = el("criteriaList");
+    var stu = getActiveStudent();
+    list.innerHTML = "";
+    if (!stu) {
+      updateTotalsOnly();
+      return;
+    }
+    var tw = getTotalWeight();
+    rubric.forEach(function (c) {
+      var max = Math.max(1, Number(c.maxScore) || 1);
+      var val = draftScores[c.id] !== undefined ? draftScores[c.id] : 0;
+      var share = tw > 0 ? ((val / max) * c.weight / tw) * 100 : 0;
+
+      var row = document.createElement("div");
+      row.className = "crit-row";
+
+      var head = document.createElement("div");
+      head.className = "crit-head";
+      var left = document.createElement("div");
+      left.innerHTML = "<div><span class=\"crit-name\">" + escapeHtml(c.name) + "</span><span class=\"crit-wt\">Weight " + c.weight + "%</span></div>" +
+        (c.guide ? "<p class=\"crit-guide\">" + escapeHtml(c.guide) + "</p>" : "");
+      head.appendChild(left);
+
+      var iw = document.createElement("div");
+      iw.className = "crit-input-wrap";
+      var num = document.createElement("input");
+      num.type = "number";
+      num.min = "0";
+      num.max = String(max);
+      num.step = "0.5";
+      num.className = "crit-num";
+      num.value = String(val);
+      num.setAttribute("aria-label", "Score for " + c.name);
+      iw.appendChild(num);
+      var maxSpan = document.createElement("span");
+      maxSpan.className = "crit-max";
+      maxSpan.textContent = "/ " + max;
+      iw.appendChild(maxSpan);
+      head.appendChild(iw);
+      row.appendChild(head);
+
+      var bottom = document.createElement("div");
+      bottom.className = "crit-bottom";
+      var shareSpan = document.createElement("span");
+      shareSpan.className = "crit-share";
+      shareSpan.textContent = "+" + share.toFixed(1) + "% weighted";
+
+      if (max <= 10 && Math.floor(max) === max) {
+        var qwrap = document.createElement("div");
+        qwrap.className = "quick-btns";
+        var qButtons = [];
+        for (var n = 0; n <= max; n++) {
+          (function (scoreVal) {
+            var qb = document.createElement("button");
+            qb.type = "button";
+            qb.className = "q-btn" + (Math.abs(val - scoreVal) < 0.001 ? " selected" : "");
+            qb.textContent = String(scoreVal);
+            qb.addEventListener("click", function () {
+              draftScores[c.id] = scoreVal;
+              isDirty = true;
+              num.value = String(scoreVal);
+              qButtons.forEach(function (item) {
+                item.btn.className = "q-btn" + (item.v === scoreVal ? " selected" : "");
+              });
+              var ns = tw > 0 ? ((scoreVal / max) * c.weight / tw) * 100 : 0;
+              shareSpan.textContent = "+" + ns.toFixed(1) + "% weighted";
+              updateTotalsOnly();
+              renderStudentBar();
+            });
+            qButtons.push({ v: scoreVal, btn: qb });
+            qwrap.appendChild(qb);
+          })(n);
+        }
+        bottom.appendChild(qwrap);
+
+        num.addEventListener("input", function () {
+          var parsed = parseFloat(num.value);
+          var clamped = isFinite(parsed) ? Math.min(Math.max(parsed, 0), max) : 0;
+          draftScores[c.id] = clamped;
+          isDirty = true;
+          qButtons.forEach(function (item) {
+            item.btn.className = "q-btn" + (Math.abs(item.v - clamped) < 0.001 ? " selected" : "");
+          });
+          var ns = tw > 0 ? ((clamped / max) * c.weight / tw) * 100 : 0;
+          shareSpan.textContent = "+" + ns.toFixed(1) + "% weighted";
+          updateTotalsOnly();
+          renderStudentBar();
+        });
+      } else {
+        var rng = document.createElement("input");
+        rng.type = "range";
+        rng.min = "0";
+        rng.max = String(max);
+        rng.step = "0.5";
+        rng.value = String(val);
+        rng.style.maxWidth = "220px";
+        rng.addEventListener("input", function () {
+          var clamped = parseFloat(rng.value) || 0;
+          draftScores[c.id] = clamped;
+          num.value = String(clamped);
+          isDirty = true;
+          var ns = tw > 0 ? ((clamped / max) * c.weight / tw) * 100 : 0;
+          shareSpan.textContent = "+" + ns.toFixed(1) + "% weighted";
+          updateTotalsOnly();
+          renderStudentBar();
+        });
+        num.addEventListener("input", function () {
+          var parsed = parseFloat(num.value);
+          var clamped = isFinite(parsed) ? Math.min(Math.max(parsed, 0), max) : 0;
+          draftScores[c.id] = clamped;
+          rng.value = String(clamped);
+          isDirty = true;
+          var ns = tw > 0 ? ((clamped / max) * c.weight / tw) * 100 : 0;
+          shareSpan.textContent = "+" + ns.toFixed(1) + "% weighted";
+          updateTotalsOnly();
+          renderStudentBar();
+        });
+        bottom.appendChild(rng);
+      }
+
+      bottom.appendChild(shareSpan);
+      row.appendChild(bottom);
+      list.appendChild(row);
+    });
+    updateTotalsOnly();
+  }
+
+  function renderAudioAndNotes() {
+    el("notesInput").value = draftNotes;
+    el("notesChars").textContent = draftNotes.length + " chars";
+
+    var stu = getActiveStudent();
+    var key = stu ? (activeDeptId + "::" + stu.id) : "";
+    var clip = key ? audioClips[key] : null;
+    if (clip) {
+      el("audioPlaybackWrap").classList.remove("hidden");
+      el("audioEmptyBox").classList.add("hidden");
+      var player = el("audioPlayer");
+      if (player.src !== clip.url) player.src = clip.url;
+      el("recordBtn").textContent = "Re-record Audio";
+      if (!mediaRecorder || mediaRecorder.state !== "recording") {
+        el("recTimer").textContent = "Recorded " + formatDuration(clip.durationSec);
+      }
+    } else {
+      el("audioPlaybackWrap").classList.add("hidden");
+      el("audioEmptyBox").classList.remove("hidden");
+      el("recordBtn").textContent = "Record Audio";
+      if (!mediaRecorder || mediaRecorder.state !== "recording") {
+        el("recTimer").textContent = "00:00";
+      }
+    }
+  }
+
+  function renderRubricManager() {
+    var tw = getTotalWeight();
+    var exact = Math.abs(tw - 100) < 0.01;
+    el("rubricSummaryMeta").textContent = rubric.length + " criteria \u00b7 Total weight: " + tw + "%" + (exact ? " (Balanced)" : " (Auto-normalized)");
+    var tbody = el("rubricEditorBody");
+    tbody.innerHTML = "";
+    rubric.forEach(function (c) {
+      var tr = document.createElement("tr");
+
+      var tdName = document.createElement("td");
+      var inName = document.createElement("input");
+      inName.type = "text";
+      inName.value = c.name;
+      inName.addEventListener("change", function () {
+        c.name = inName.value.trim() || c.name;
+        saveJson(KEYS.rubric, rubric);
+        renderAll();
+      });
+      tdName.appendChild(inName);
+      tr.appendChild(tdName);
+
+      var tdMax = document.createElement("td");
+      var inMax = document.createElement("input");
+      inMax.type = "number";
+      inMax.min = "1";
+      inMax.max = "100";
+      inMax.className = "mono";
+      inMax.value = String(c.maxScore);
+      inMax.addEventListener("change", function () {
+        c.maxScore = Math.max(1, Number(inMax.value) || 1);
+        saveJson(KEYS.rubric, rubric);
+        renderAll();
+      });
+      tdMax.appendChild(inMax);
+      tr.appendChild(tdMax);
+
+      var tdWt = document.createElement("td");
+      var inWt = document.createElement("input");
+      inWt.type = "number";
+      inWt.min = "0";
+      inWt.max = "100";
+      inWt.className = "mono";
+      inWt.value = String(c.weight);
+      inWt.addEventListener("change", function () {
+        c.weight = Math.max(0, Number(inWt.value) || 0);
+        saveJson(KEYS.rubric, rubric);
+        renderAll();
+      });
+      tdWt.appendChild(inWt);
+      tr.appendChild(tdWt);
+
+      var tdGuide = document.createElement("td");
+      var inGuide = document.createElement("input");
+      inGuide.type = "text";
+      inGuide.value = c.guide || "";
+      inGuide.placeholder = "Optional guide...";
+      inGuide.addEventListener("change", function () {
+        c.guide = inGuide.value;
+        saveJson(KEYS.rubric, rubric);
+        renderCriteria();
+      });
+      tdGuide.appendChild(inGuide);
+      tr.appendChild(tdGuide);
+
+      var tdDel = document.createElement("td");
+      tdDel.style.textAlign = "center";
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn btn-outline btn-sm";
+      delBtn.textContent = "Remove";
+      delBtn.disabled = rubric.length <= 1;
+      delBtn.addEventListener("click", function () {
+        if (rubric.length <= 1) return;
+        rubric = rubric.filter(function (x) { return x.id !== c.id; });
+        saveJson(KEYS.rubric, rubric);
+        renderAll();
+      });
+      tdDel.appendChild(delBtn);
+      tr.appendChild(tdDel);
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderSheet() {
+    var dept = getActiveDept();
+    var sh = getActiveSheet();
+    var activeStu = getActiveStudent();
+
+    var pcts = [];
+    dept.students.forEach(function (s) {
+      var rec = sh[s.id];
+      if (rec && rec.graded) pcts.push(computeWeightedPct(rec.scores));
+    });
+    var gradedCount = pcts.length;
+    var total = dept.students.length;
+    var avg = gradedCount ? (pcts.reduce(function (a, b) { return a + b; }, 0) / gradedCount) : null;
+    var high = gradedCount ? Math.max.apply(null, pcts) : null;
+    var low = gradedCount ? Math.min.apply(null, pcts) : null;
+
+    el("sheetHeading").textContent = dept.name + " \u2014 Speaking Sheet (" + gradedCount + "/" + total + " graded" + (avg !== null ? " \u00b7 Avg " + avg.toFixed(1) + "%" : "") + ")";
+
+    // Filter buttons
+    var segs = el("sheetFilterGroup").querySelectorAll(".seg-btn");
+    segs.forEach(function (b) {
+      var f = b.getAttribute("data-filter");
+      b.className = "seg-btn" + (f === sheetFilter ? " active" : "");
+      if (f === "all") b.textContent = "All (" + total + ")";
+      if (f === "graded") b.textContent = "Graded (" + gradedCount + ")";
+      if (f === "pending") b.textContent = "Pending (" + (total - gradedCount) + ")";
+    });
+
+    // Reset button enablement
+    el("resetDeptBtn").disabled = gradedCount === 0;
+
+    // Thead
+    var headHtml = "<tr><th style=\"width:48px;text-align:center;\">No.</th><th style=\"width:110px;\">Student ID</th><th style=\"min-width:190px;\">Student Name</th>";
+    rubric.forEach(function (c) {
+      headHtml += "<th style=\"text-align:center;min-width:92px;\">" + escapeHtml(c.name) + "<div style=\"font-family:var(--mono);font-size:11px;font-weight:400;color:#64748b;\">/" + c.maxScore + " \u00b7 " + c.weight + "%</div></th>";
+    });
+    headHtml += "<th style=\"text-align:right;width:90px;\">Weighted<div style=\"font-family:var(--mono);font-size:11px;font-weight:400;color:#64748b;\">0-100%</div></th>";
+    headHtml += "<th style=\"text-align:right;width:72px;\">Exam<div style=\"font-family:var(--mono);font-size:11px;font-weight:400;color:#64748b;\">/15</div></th>";
+    headHtml += "<th style=\"min-width:140px;\">Notes</th><th style=\"width:92px;text-align:center;\">Status</th></tr>";
+    el("sheetHead").innerHTML = headHtml;
+
+    // Tbody
+    var q = sheetSearch.trim().toLowerCase();
+    var rows = dept.students.filter(function (s) {
+      var isGr = Boolean(sh[s.id] && sh[s.id].graded);
+      if (sheetFilter === "graded" && !isGr) return false;
+      if (sheetFilter === "pending" && isGr) return false;
+      if (!q) return true;
+      return s.name.toLowerCase().indexOf(q) !== -1 || s.id.toLowerCase().indexOf(q) !== -1 || String(s.no).indexOf(q) !== -1;
+    });
+
+    var tbody = el("sheetBody");
+    tbody.innerHTML = "";
+    if (!rows.length) {
+      tbody.innerHTML = "<tr><td colspan=\"" + (rubric.length + 7) + "\" style=\"padding:28px;text-align:center;color:#64748b;\">No students match the current filter.</td></tr>";
+    } else {
+      rows.forEach(function (s) {
+        var rec = sh[s.id];
+        var isGr = Boolean(rec && rec.graded);
+        var pct = isGr ? computeWeightedPct(rec.scores) : null;
+        var out15 = pct !== null ? computeOutOf15(pct) : null;
+        var tr = document.createElement("tr");
+        if (activeStu && s.id === activeStu.id) tr.className = "active-row";
+
+        var html = "<td class=\"mono\" style=\"text-align:center;color:#64748b;font-size:12px;\">" + s.no + "</td>";
+        html += "<td class=\"mono\" style=\"font-size:12px;color:#334155;\">" + escapeHtml(s.id) + "</td>";
+        html += "<td style=\"font-weight:500;\">" + escapeHtml(s.name) + (activeStu && s.id === activeStu.id ? " <span style=\"font-size:11px;color:#0369a1;font-weight:400;\">Editing</span>" : "") + "</td>";
+        rubric.forEach(function (c) {
+          var v = (isGr && rec.scores && rec.scores[c.id] !== undefined) ? rec.scores[c.id] : "\u2014";
+          html += "<td class=\"mono\" style=\"text-align:center;font-size:12px;color:#334155;\">" + escapeHtml(v) + "</td>";
+        });
+        html += "<td class=\"mono\" style=\"text-align:right;font-size:12px;font-weight:600;\">" + (pct !== null ? pct.toFixed(1) + "%" : "\u2014") + "</td>";
+        html += "<td class=\"mono\" style=\"text-align:right;font-size:12px;color:#334155;\">" + (out15 !== null ? out15.toFixed(1) : "\u2014") + "</td>";
+        html += "<td class=\"notes-cell\" title=\"" + escapeHtml(rec && rec.notes ? rec.notes : "") + "\">" + escapeHtml(rec && rec.notes && rec.notes.trim() ? rec.notes.trim() : "\u2014") + "</td>";
+        html += "<td style=\"text-align:center;white-space:nowrap;font-size:12px;\">" + (isGr ? "<span class=\"graded-tag\">\u2713 Graded</span>" : "<span style=\"color:#94a3b8;\">Pending</span>") + "</td>";
+        tr.innerHTML = html;
+        tr.addEventListener("click", function () {
+          stopRecordingIfActive();
+          activeStudentId = s.id;
+          loadStudentIntoDraft();
+          renderAll();
+          el("grading-desk").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    el("sheetFooter").innerHTML =
+      "<span>Students: <strong>" + total + "</strong> &nbsp;&nbsp; Graded: <strong style=\"color:#047857;\">" + gradedCount + "</strong> &nbsp;&nbsp; Remaining: <strong>" + (total - gradedCount) + "</strong></span>" +
+      "<span>Avg: <strong>" + (avg !== null ? avg.toFixed(1) + "%" : "\u2014") + "</strong> &nbsp;&nbsp; High: <strong>" + (high !== null ? high.toFixed(1) + "%" : "\u2014") + "</strong> &nbsp;&nbsp; Low: <strong>" + (low !== null ? low.toFixed(1) + "%" : "\u2014") + "</strong></span>";
+  }
+
+  function renderAll() {
+    renderDeptTabs();
+    renderStudentBar();
+    renderCriteria();
+    renderAudioAndNotes();
+    renderRubricManager();
+    renderSheet();
+  }
+
+  function saveCurrentStudent(advanceNext) {
+    var dept = getActiveDept();
+    var stu = getActiveStudent();
+    if (!stu) return;
+    var cleanScores = {};
+    rubric.forEach(function (c) {
+      var val = Number(draftScores[c.id]);
+      cleanScores[c.id] = isFinite(val) ? Math.min(Math.max(val, 0), c.maxScore) : 0;
+    });
+    if (!sheets[dept.id]) sheets[dept.id] = {};
+    sheets[dept.id][stu.id] = {
+      studentId: stu.id,
+      scores: cleanScores,
+      notes: draftNotes,
+      savedAt: new Date().toISOString(),
+      graded: true
+    };
+    saveJson(KEYS.sheetPrefix + dept.id, sheets[dept.id]);
+    isDirty = false;
+    var pct = computeWeightedPct(cleanScores);
+    var idx = dept.students.findIndex(function (s) { return s.id === stu.id; });
+    if (advanceNext && idx >= 0 && idx < dept.students.length - 1) {
+      stopRecordingIfActive();
+      var nextStu = dept.students[idx + 1];
+      activeStudentId = nextStu.id;
+      loadStudentIntoDraft();
+      renderAll();
+      showToast("Saved " + stu.name + " (" + pct.toFixed(1) + "%) \u2014 next: " + nextStu.name);
+    } else if (advanceNext) {
+      renderAll();
+      showToast("Saved " + stu.name + " (" + pct.toFixed(1) + "%) \u2014 end of " + dept.name + " roster");
+    } else {
+      renderAll();
+      showToast("Saved " + stu.name + " (" + pct.toFixed(1) + "%)");
+    }
+  }
+
+  // Audio recording (MediaRecorder only — NO SpeechRecognition)
+  function chooseMimeType() {
+    if (typeof MediaRecorder === "undefined") return "";
+    var list = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"];
+    for (var i = 0; i < list.length; i++) {
+      if (MediaRecorder.isTypeSupported(list[i])) return list[i];
+    }
+    return "";
+  }
+
+  function stopTracks() {
+    if (recTimer) { clearInterval(recTimer); recTimer = null; }
+    if (levelRaf) { cancelAnimationFrame(levelRaf); levelRaf = null; }
+    if (audioCtx) { audioCtx.close().catch(function () {}); audioCtx = null; }
+    if (activeStream) {
+      activeStream.getTracks().forEach(function (t) { t.stop(); });
+      activeStream = null;
+    }
+    el("levelMeterWrap").classList.add("hidden");
+    el("recordBtn").classList.remove("hidden");
+    el("stopBtn").classList.add("hidden");
+  }
+
+  function stopRecordingIfActive() {
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+      mediaRecorder.stop();
+    }
+  }
+
+  function startRecording() {
+    var stu = getActiveStudent();
+    if (!stu) return;
+    var errBox = el("audioError");
+    errBox.classList.add("hidden");
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+      errBox.textContent = "MediaRecorder audio recording is unavailable in this browser. Please use Chrome or Edge.";
+      errBox.classList.remove("hidden");
+      return;
+    }
+    recTargetKey = activeDeptId + "::" + stu.id;
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      activeStream = stream;
+      recChunks = [];
+      var mime = chooseMimeType();
+      mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+
+      mediaRecorder.ondataavailable = function (ev) {
+        if (ev.data && ev.data.size > 0) recChunks.push(ev.data);
+      };
+      mediaRecorder.onstop = function () {
+        var dur = Math.max(1, Math.round((Date.now() - recStartMs) / 1000));
+        var finalMime = mediaRecorder.mimeType || mime || "audio/webm";
+        var blob = new Blob(recChunks, { type: finalMime });
+        if (audioClips[recTargetKey]) URL.revokeObjectURL(audioClips[recTargetKey].url);
+        audioClips[recTargetKey] = { blob: blob, url: URL.createObjectURL(blob), durationSec: dur };
+        stopTracks();
+        renderAudioAndNotes();
+        showToast("Audio recorded. Download .webm to keep permanently.", "neutral");
+      };
+      mediaRecorder.onerror = function () {
+        errBox.textContent = "Recording error occurred. Check your microphone and retry.";
+        errBox.classList.remove("hidden");
+        stopTracks();
+      };
+
+      try {
+        var AudioC = window.AudioContext || window.webkitAudioContext;
+        if (AudioC) {
+          audioCtx = new AudioC();
+          var src = audioCtx.createMediaStreamSource(stream);
+          var analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 256;
+          src.connect(analyser);
+          var buf = new Uint8Array(analyser.frequencyBinCount);
+          var tick = function () {
+            analyser.getByteTimeDomainData(buf);
+            var sum = 0;
+            for (var i = 0; i < buf.length; i++) {
+              var v = (buf[i] - 128) / 128;
+              sum += v * v;
+            }
+            var pct = Math.min(100, Math.round(Math.sqrt(sum / buf.length) * 280));
+            el("levelFill").style.width = Math.max(4, pct) + "%";
+            levelRaf = requestAnimationFrame(tick);
+          };
+          tick();
+          el("levelMeterWrap").classList.remove("hidden");
+        }
+      } catch (e) {
+        // Optional meter
+      }
+
+      recStartMs = Date.now();
+      el("recordBtn").classList.add("hidden");
+      el("stopBtn").classList.remove("hidden");
+      el("recTimer").innerHTML = "<span class=\"rec-dot\"></span> Recording 00:00";
+      mediaRecorder.start(250);
+      recTimer = setInterval(function () {
+        var sec = Math.floor((Date.now() - recStartMs) / 1000);
+        el("recTimer").innerHTML = "<span class=\"rec-dot\"></span> Recording " + formatDuration(sec);
+      }, 500);
+    }).catch(function () {
+      errBox.textContent = "Microphone access denied or unavailable. Allow mic permission in Chrome/Edge and retry.";
+      errBox.classList.remove("hidden");
+      stopTracks();
+    });
+  }
+
+  // Modals
+  function openModal(title, contentEl) {
+    el("modalTitle").textContent = title;
+    var body = el("modalBody");
+    body.innerHTML = "";
+    body.appendChild(contentEl);
+    el("modalBackdrop").classList.remove("hidden");
+  }
+  function closeModal() { el("modalBackdrop").classList.add("hidden"); }
+
+  function openAddDeptModal() {
+    var form = document.createElement("form");
+    form.style.display = "flex";
+    form.style.flexDirection = "column";
+    form.style.gap = "12px";
+    form.innerHTML =
+      "<div><label class=\"field-label\" for=\"mDeptName\">Department Name</label><input type=\"text\" id=\"mDeptName\" required placeholder=\"e.g. Computer Science\"></div>" +
+      "<div><label class=\"field-label\" for=\"mDeptRoster\">Optional Roster (one per line: ID, Name or Name)</label><textarea id=\"mDeptRoster\" rows=\"5\" class=\"mono\" style=\"font-size:12px;\" placeholder=\"202510901, Student One\n202510902, Student Two\"></textarea></div>" +
+      "<div class=\"modal-foot\"><button type=\"button\" class=\"btn btn-secondary\" id=\"mCancel\">Cancel</button><button type=\"submit\" class=\"btn btn-primary\">Create Department</button></div>";
+    form.querySelector("#mCancel").addEventListener("click", closeModal);
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var name = form.querySelector("#mDeptName").value.trim();
+      if (!name) return;
+      var rawLines = form.querySelector("#mDeptRoster").value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      var students = rawLines.map(function (line, i) {
+        var parts = line.split(/[\t,]+/).map(function (p) { return p.trim(); }).filter(Boolean);
+        if (parts.length >= 3 && /^\d+$/.test(parts[0])) {
+          return { no: i + 1, id: parts[1], name: parts.slice(2).join(" ") };
+        } else if (parts.length === 2) {
+          return { no: i + 1, id: parts[0], name: parts[1] };
+        }
+        return { no: i + 1, id: "STU" + String(i + 1).padStart(3, "0"), name: parts[0] };
+      });
+      var base = slugify(name);
+      var id = base;
+      var n = 2;
+      while (departments.some(function (d) { return d.id === id; })) {
+        id = base + "-" + n;
+        n++;
+      }
+      departments.push({ id: id, name: name, students: students });
+      sheets[id] = {};
+      saveJson(KEYS.departments, departments);
+      saveJson(KEYS.sheetPrefix + id, {});
+      activeDeptId = id;
+      activeStudentId = students.length ? students[0].id : "";
+      localStorage.setItem(KEYS.activeDept, activeDeptId);
+      loadStudentIntoDraft();
+      closeModal();
+      renderAll();
+      showToast("Added department " + name + " (" + students.length + " students)");
+    });
+    openModal("Add New Department", form);
+    setTimeout(function () { form.querySelector("#mDeptName").focus(); }, 30);
+  }
+
+  function openAddStudentModal() {
+    var dept = getActiveDept();
+    var form = document.createElement("form");
+    form.style.display = "flex";
+    form.style.flexDirection = "column";
+    form.style.gap = "12px";
+    form.innerHTML =
+      "<div><label class=\"field-label\" for=\"mStuId\">Student ID</label><input type=\"text\" id=\"mStuId\" class=\"mono\" placeholder=\"e.g. 202510999\"></div>" +
+      "<div><label class=\"field-label\" for=\"mStuName\">Full Name</label><input type=\"text\" id=\"mStuName\" required placeholder=\"Enter full student name\"></div>" +
+      "<div class=\"modal-foot\"><button type=\"button\" class=\"btn btn-secondary\" id=\"mCancel\">Cancel</button><button type=\"submit\" class=\"btn btn-primary\">Add Student</button></div>";
+    form.querySelector("#mCancel").addEventListener("click", closeModal);
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var name = form.querySelector("#mStuName").value.trim();
+      if (!name) return;
+      var rawId = form.querySelector("#mStuId").value.trim() || ("EXT" + String(dept.students.length + 1).padStart(3, "0"));
+      var uid = rawId;
+      var n = 2;
+      while (dept.students.some(function (s) { return s.id === uid; })) {
+        uid = rawId + "-" + n;
+        n++;
+      }
+      dept.students.push({ no: dept.students.length + 1, id: uid, name: name });
+      saveJson(KEYS.departments, departments);
+      activeStudentId = uid;
+      loadStudentIntoDraft();
+      closeModal();
+      renderAll();
+      showToast("Added " + name + " to " + dept.name);
+    });
+    openModal("Add Student to " + dept.name, form);
+    setTimeout(function () { form.querySelector("#mStuId").focus(); }, 30);
+  }
+
+  function openResetConfirmModal() {
+    var dept = getActiveDept();
+    var gr = countGraded(dept);
+    var box = document.createElement("div");
+    box.style.display = "flex";
+    box.style.flexDirection = "column";
+    box.style.gap = "14px";
+    box.innerHTML =
+      "<p style=\"margin:0;font-size:14px;color:#475569;\">This will permanently clear all saved scores and notes for <strong>" + gr + "</strong> graded student(s) in <strong>" + escapeHtml(dept.name) + "</strong>. Export CSV or JSON backup first if needed.</p>" +
+      "<div class=\"modal-foot\"><button type=\"button\" class=\"btn btn-secondary\" id=\"mCancel\">Cancel</button><button type=\"button\" class=\"btn btn-danger\" id=\"mConfirm\">Reset Dept Scores</button></div>";
+    box.querySelector("#mCancel").addEventListener("click", closeModal);
+    box.querySelector("#mConfirm").addEventListener("click", function () {
+      sheets[dept.id] = {};
+      try { localStorage.removeItem(KEYS.sheetPrefix + dept.id); } catch (e) {}
+      loadStudentIntoDraft();
+      closeModal();
+      renderAll();
+      showToast("Cleared saved scores for " + dept.name, "neutral");
+    });
+    openModal("Reset " + dept.name + " Scores?", box);
+  }
+
+  // Event wiring
+  el("studentSelect").addEventListener("change", function () {
+    stopRecordingIfActive();
+    activeStudentId = this.value;
+    loadStudentIntoDraft();
+    renderAll();
+  });
+  el("prevStudentBtn").addEventListener("click", function () {
+    var dept = getActiveDept();
+    var stu = getActiveStudent();
+    var idx = stu ? dept.students.findIndex(function (s) { return s.id === stu.id; }) : -1;
+    if (idx > 0) {
+      stopRecordingIfActive();
+      activeStudentId = dept.students[idx - 1].id;
+      loadStudentIntoDraft();
+      renderAll();
+    }
+  });
+  el("nextStudentBtn").addEventListener("click", function () {
+    var dept = getActiveDept();
+    var stu = getActiveStudent();
+    var idx = stu ? dept.students.findIndex(function (s) { return s.id === stu.id; }) : -1;
+    if (idx >= 0 && idx < dept.students.length - 1) {
+      stopRecordingIfActive();
+      activeStudentId = dept.students[idx + 1].id;
+      loadStudentIntoDraft();
+      renderAll();
+    }
+  });
+  el("notesInput").addEventListener("input", function () {
+    draftNotes = this.value;
+    isDirty = true;
+    el("notesChars").textContent = draftNotes.length + " chars";
+    renderStudentBar();
+  });
+  el("saveScoreBtn").addEventListener("click", function () { saveCurrentStudent(false); });
+  el("saveNextBtn").addEventListener("click", function () { saveCurrentStudent(true); });
+  el("recordBtn").addEventListener("click", startRecording);
+  el("stopBtn").addEventListener("click", stopRecordingIfActive);
+  el("downloadAudioBtn").addEventListener("click", function () {
+    var dept = getActiveDept();
+    var stu = getActiveStudent();
+    if (!stu) return;
+    var clip = audioClips[activeDeptId + "::" + stu.id];
+    if (!clip) return;
+    var fname = sanitizeFilename(dept.name) + "_" + sanitizeFilename(stu.name) + "_" + timestampCompact() + ".webm";
+    triggerDownload(clip.blob, fname);
+  });
+  el("discardAudioBtn").addEventListener("click", function () {
+    var stu = getActiveStudent();
+    if (!stu) return;
+    var key = activeDeptId + "::" + stu.id;
+    if (audioClips[key]) {
+      URL.revokeObjectURL(audioClips[key].url);
+      delete audioClips[key];
+    }
+    renderAudioAndNotes();
+  });
+
+  function setRubricOpen(open) {
+    el("rubricBody").classList.toggle("hidden", !open);
+    el("rubricToggleBtn").setAttribute("aria-expanded", open ? "true" : "false");
+    el("rubricToggleLabel").textContent = open ? "Hide editor \u2191" : "Edit criteria \u2193";
+  }
+  el("rubricToggleBtn").addEventListener("click", function () {
+    setRubricOpen(el("rubricBody").classList.contains("hidden"));
+  });
+  el("navRubricLink").addEventListener("click", function () { setRubricOpen(true); });
+  el("resetRubricBtn").addEventListener("click", function () {
+    rubric = deepClone(DEFAULT_RUBRIC);
+    saveJson(KEYS.rubric, rubric);
+    loadStudentIntoDraft();
+    renderAll();
+    showToast("Reset rubric to default 5 criteria");
+  });
+  el("addCritForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var name = el("newCritName").value.trim();
+    if (!name) return;
+    var base = slugify(name);
+    var id = base;
+    var n = 2;
+    while (rubric.some(function (c) { return c.id === id; })) {
+      id = base + "-" + n;
+      n++;
+    }
+    rubric.push({
+      id: id,
+      name: name,
+      maxScore: Math.max(1, Number(el("newCritMax").value) || 5),
+      weight: Math.max(1, Number(el("newCritWeight").value) || 10),
+      guide: el("newCritGuide").value.trim()
+    });
+    saveJson(KEYS.rubric, rubric);
+    el("newCritName").value = "";
+    el("newCritMax").value = "5";
+    el("newCritWeight").value = "10";
+    el("newCritGuide").value = "";
+    renderAll();
+  });
+
+  el("sheetSearch").addEventListener("input", function () {
+    sheetSearch = this.value;
+    renderSheet();
+  });
+  el("sheetFilterGroup").addEventListener("click", function (ev) {
+    var btn = ev.target.closest(".seg-btn");
+    if (!btn) return;
+    sheetFilter = btn.getAttribute("data-filter") || "all";
+    renderSheet();
+  });
+  el("addStudentBtn").addEventListener("click", openAddStudentModal);
+  el("headerExportBtn").addEventListener("click", exportDeptCsv);
+  el("exportCsvBtn").addEventListener("click", exportDeptCsv);
+  el("backupJsonBtn").addEventListener("click", backupAllJson);
+  el("restoreJsonBtn").addEventListener("click", function () { el("restoreJsonInput").click(); });
+  el("restoreJsonInput").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result || "{}"));
+        if (Array.isArray(parsed.rubric) && parsed.rubric.length) {
+          rubric = parsed.rubric;
+          saveJson(KEYS.rubric, rubric);
+        }
+        if (Array.isArray(parsed.departments) && parsed.departments.length) {
+          departments = parsed.departments;
+          saveJson(KEYS.departments, departments);
+        }
+        if (parsed.sheets && typeof parsed.sheets === "object") {
+          sheets = parsed.sheets;
+          Object.keys(sheets).forEach(function (k) {
+            saveJson(KEYS.sheetPrefix + k, sheets[k]);
+          });
+        }
+        if (!departments.some(function (d) { return d.id === activeDeptId; })) {
+          activeDeptId = departments[0].id;
+        }
+        activeStudentId = "";
+        loadStudentIntoDraft();
+        renderAll();
+        showToast("Backup restored successfully");
+      } catch (e) {
+        showToast("Invalid JSON backup file", "error");
+      }
+    };
+    reader.readAsText(f);
+    this.value = "";
+  });
+  el("resetDeptBtn").addEventListener("click", openResetConfirmModal);
+  el("modalCloseBtn").addEventListener("click", closeModal);
+  el("modalBackdrop").addEventListener("click", function (ev) {
+    if (ev.target === el("modalBackdrop")) closeModal();
+  });
+
+  // Boot
+  loadStudentIntoDraft();
+  renderAll();
+})();
+</script>
+</body>
+</html>
